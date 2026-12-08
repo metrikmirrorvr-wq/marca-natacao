@@ -57,6 +57,8 @@ header.top nav a.on{background:#0cc8c3;color:#071628}header.top nav a.hl{backgro
 .pub-faixa img.cheia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pub-faixa b{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2.6vw,30px);line-height:1.05;display:block}.pub-faixa span{display:block;margin-top:6px;font-size:14px;opacity:.9;max-width:46ch}
 .pub-faixa i{margin-left:auto;flex:none;font-style:normal;background:#fff;color:#071628;border-radius:999px;padding:10px 18px;font-weight:600}
+.pub-faixa img.logo{flex:0 0 auto;height:min(70%,120px);width:auto;max-width:34%;object-fit:contain}.pub-faixa>a.claro{color:#0c4a54}.pub-faixa>a.claro i{background:#0c4a54;color:#fff}@media(max-width:640px){.pub-faixa>a{gap:14px;padding:30px 16px 28px}.pub-faixa img.logo{height:56px;max-width:30%}.pub-faixa b{font-size:18px}.pub-faixa span{font-size:13px}}
+.player-col{display:flex;flex-direction:column}.parceiro{position:relative;margin-top:16px;flex:1;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 24px;border-radius:14px;background:radial-gradient(120% 140% at 0% 0%,#0d2a47,#071628 60%);border:1px solid #0cc8c333;text-decoration:none;color:#cfe9ef;text-align:center}.parceiro img{width:min(78%,420px);height:auto}.parceiro p{margin:0;font-size:15px;max-width:44ch}.parceiro .pub-tag{right:auto;left:12px;color:#0cc8c3}.parceiro:hover{border-color:#0cc8c3}
 .pub-tag{position:absolute;top:8px;right:10px;z-index:2;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffffffbf}
 .pub-pontos{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}.pub-pontos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#ffffff73;cursor:pointer}.pub-pontos button[aria-current=true]{background:#fff;width:20px;border-radius:4px}
 .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;display:flex;flex-direction:column;gap:10px}
@@ -113,6 +115,7 @@ section[id$="-sec"],section.about{padding:16px max(16px,5vw - 40px) 36px}
   <div class="bar"><div class="now"><small id="now-k">A carregar o canal…</small><h2 id="now-t">Marca Natação</h2></div>
    <button class="btn" id="snd">Ligar som</button><button class="btn ghost" id="nxt">Seguinte</button><a class="btn ghost" id="ytl" href="https://www.youtube.com" target="_blank" rel="noopener">Ver no YouTube</a></div>
   <div class="pub" id="pub" aria-label="Publicidade"><span class="pub-tag">Publicidade</span><div class="pub-faixa" id="faixa"></div><div class="pub-pontos" id="pontos"></div></div>
+  <a class="parceiro" href="https://metrikmirrorvr-wq.github.io/imaistv/" target="_blank" rel="noopener sponsored" aria-label="Parceiro oficial: Douro Alive"><span class="pub-tag">Parceiro oficial</span><img src="anuncios/douroalive.png" alt="Douro Alive" width="800" height="164"><p>A Marca Natação também passa no Douro Alive, o canal online do Douro.</p></a>
  </div>
  <aside class="guide" id="grelha"><h3>Dia de provas <span id="gday">1.º dia · provisório</span></h3>
   <div class="gtabs"><button class="chip" data-day="1" aria-pressed="true">1.º dia</button><button class="chip" data-day="2" aria-pressed="false">2.º dia</button></div>
@@ -201,8 +204,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]')
 /* publicidade */
 function pub(A){const all=A.length?A:[{anunciante:'O seu anúncio aqui',texto:'Chegue às empresas, aos clubes e às famílias da natação da região.',cor:'#071628',link:'#anunciar',cta:'Anunciar'}];
  $('#faixa').innerHTML=all.map(a=>{const link=/^(https:\/\/|#)[^\s"'<>]*$/.test(a.link||'')?a.link:'';const bg=/^#[0-9a-f]{6}$/i.test(a.cor||'')?a.cor:'#0b45cf';const img=/^anuncios\/[\w.-]+$/.test(a.imagem||'')?a.imagem:'';
-  const inner=img?`<img class="cheia" src="${h(img)}" alt="${h(a.anunciante)}">`:`<div><b>${h(a.anunciante)}</b><span>${h(a.texto)}</span></div><i>${h(a.cta||'Saber mais')}</i>`;
-  return `<a ${link?`href="${h(link)}"${link[0]==='#'?'':' target="_blank" rel="noopener sponsored"'}`:''} style="background:linear-gradient(110deg,${bg},color-mix(in srgb,${bg} 60%,#08b3c4))">${inner}</a>`}).join('');
+  const logo=/^anuncios\/[\w.-]+$/.test(a.logo||'')?a.logo:'';
+  const inner=img?`<img class="cheia" src="${h(img)}" alt="${h(a.anunciante)}">`:`${logo?`<img class="logo" src="${h(logo)}" alt="${h(a.anunciante)}" onerror="this.remove()">`:''}<div><b>${h(a.titulo||a.anunciante)}</b><span>${h(a.texto)}</span></div><i>${h(a.cta||'Saber mais')}</i>`;
+  const fundo=a.solido?bg:`linear-gradient(110deg,${bg},color-mix(in srgb,${bg} 60%,#08b3c4))`;
+  return `<a ${link?`href="${h(link)}"${link[0]==='#'?'':' target="_blank" rel="noopener sponsored"'}`:''}${a.claro?' class="claro"':''} style="background:${fundo}" aria-label="Anúncio: ${h(a.anunciante)}">${inner}</a>`}).join('');
  $('#pontos').innerHTML=all.map((_,i)=>`<button aria-label="Anúncio ${i+1}" aria-current="${i===0}"></button>`).join('');
  const go=i=>{adI=(i+all.length)%all.length;$('#faixa').style.transform=`translateX(-${adI*100}%)`;[...$('#pontos').children].forEach((b,j)=>b.setAttribute('aria-current',j===adI))};
  [...$('#pontos').children].forEach((b,i)=>b.onclick=()=>go(i));

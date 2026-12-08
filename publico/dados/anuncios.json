@@ -1,8 +1,10 @@
 {
- "_nota": "Anúncios da faixa rotativa. 'imagem' é opcional (caminho em publico/anuncios/, proporção 4:1). 'link' começa por https:// ou por # para uma secção do site.",
+ "_nota": "Anúncios da faixa rotativa. 'logo' e 'imagem' são opcionais (ficheiros em publico/anuncios/; 'imagem' ocupa a faixa toda, proporção 4:1). 'titulo' substitui o nome do anunciante como frase principal. 'solido': fundo de cor lisa; 'claro': texto escuro para fundos claros. 'link' começa por https:// ou por # para uma secção do site.",
  "anuncios": [
+  {"anunciante":"Aqua Instinct","logo":"anuncios/aquainstinct.png","titulo":"Inspire-se. Mergulhe além dos limites.","texto":"Desportos aquáticos e equipamentos de natação. Envio grátis para Portugal Continental em compras acima de 75 €.","cor":"#e6f6f6","solido":true,"claro":true,"link":"https://aquainstinct.com/","cta":"aquainstinct.com"},
+  {"anunciante":"DropApp","logo":"anuncios/dropapp.png","titulo":"Mensagens privadas para equipas","texto":"DropApp é uma app de mensagens privada. Entra quem é convidado, só fala consigo quem aceitou o contacto e as mensagens ficam cifradas ponta a ponta.","cor":"#000000","solido":true,"link":"https://dropapp.pt","cta":"dropapp.pt"},
+  {"anunciante":"DOM AI","logo":"anuncios/domai.png","titulo":"Conheça a DOM AI","texto":"Soluções com inteligência artificial para a sua organização.","cor":"#080e22","solido":true,"link":"https://www.domai.pt","cta":"domai.pt"},
   {"anunciante":"Apadrinhe uma equipa","texto":"Dê o nome da sua empresa a cinco nadadoras e cinco nadadores da região.","cor":"#0b45cf","link":"#inscricoes","cta":"Saber mais"},
-  {"anunciante":"Seja o patrocinador principal","texto":"Presença em toda a comunicação, na piscina e na entrega de prémios.","cor":"#e8553d","link":"#anunciar","cta":"Anunciar"},
-  {"anunciante":"O seu anúncio aqui","texto":"Chegue às empresas, aos clubes e às famílias da natação da região.","cor":"#071628","link":"#anunciar","cta":"Anunciar"}
+  {"anunciante":"Seja o patrocinador principal","texto":"Presença em toda a comunicação, na piscina e na entrega de prémios.","cor":"#e8553d","link":"#anunciar","cta":"Anunciar"}
  ]
 }

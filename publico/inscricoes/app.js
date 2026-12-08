@@ -362,8 +362,8 @@ function ligar() {
     const d = new FormData(fconta); const b = fconta.querySelector('button[type=submit]'); b.disabled = true; msgErro('#fcontam', '');
     try {
       const r = fconta.dataset.modo === 'criar'
-        ? await api('/conta/registar', { metodo: 'POST', corpo: { email: d.get('email'), senha: d.get('senha'), papel: fconta.dataset.papel } })
-        : await api('/conta/entrar', { metodo: 'POST', corpo: { email: d.get('email'), senha: d.get('senha') } });
+        ? await api('/conta/registar', { metodo: 'POST', corpo: { email: d.get('email'), senha: d.get('senha'), papel: fconta.dataset.papel, acesso: ls.get('mn_acesso') } })
+        : await api('/conta/entrar', { metodo: 'POST', corpo: { email: d.get('email'), senha: d.get('senha'), acesso: ls.get('mn_acesso') } });
       token = r.token; ls.set('mn_token', token); await carregarEu(); render();
     } catch (e) { msgErro('#fcontam', e.message); b.disabled = false; }
   };

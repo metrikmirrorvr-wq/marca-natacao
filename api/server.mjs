@@ -41,6 +41,13 @@ async function confereSenha(senha, guardada) {
   const ref = Buffer.from(h, 'base64');
   return ref.length === calc.length && crypto.timingSafeEqual(ref, calc);
 }
+function senhaSiteOk(v) {
+  const ref = String(env.SITE_SENHA || '');
+  if (!ref) return true;
+  const a = crypto.createHash('sha256').update(String(v || '')).digest();
+  const b = crypto.createHash('sha256').update(ref).digest();
+  return crypto.timingSafeEqual(a, b);
+}
 const hashToken = t => crypto.createHash('sha256').update(t).digest('hex');
 
 // ------------------------------------------------------------------ utilitários HTTP
@@ -186,6 +193,14 @@ async function rota(req, res, url) {
 
   if (p === '/' || p === '/saude') return json(res, 200, { ok: true, servico: 'marca-natacao-api' });
 
+  // Senha de entrada no site (fase privada). Definida na variável SITE_SENHA do Railway.
+  if (M === 'POST' && p === '/acesso') {
+    const b = await lerJson(req);
+    limitar('acesso:' + (req.headers['x-forwarded-for'] || req.socket.remoteAddress), 20);
+    if (!senhaSiteOk(b.senha)) throw new Erro(403, 'Senha errada.');
+    return json(res, 200, { ok: true });
+  }
+
   if (M === 'GET' && p === '/publico/equipas') {
     const r = await comoUtilizador(null, c => c.query('select * from public.equipas_publicas()'));
     return json(res, 200, r.rows);
@@ -197,6 +212,7 @@ async function rota(req, res, url) {
     const email = String(b.email || '').trim().toLowerCase();
     const senha = String(b.senha || '');
     const papel = String(b.papel || '');
+    if (!senhaSiteOk(b.acesso)) throw new Erro(403, 'Falta a senha de acesso ao site.');
     limitar('reg:' + (req.headers['x-forwarded-for'] || req.socket.remoteAddress), 20, 60 * 60 * 1000);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) throw new Erro(400, 'Email inválido.');
     if (senha.length < 8 || senha.length > 200) throw new Erro(400, 'A palavra-passe tem de ter pelo menos 8 caracteres.');
@@ -214,6 +230,7 @@ async function rota(req, res, url) {
   if (M === 'POST' && p === '/conta/entrar') {
     const b = await lerJson(req);
     const email = String(b.email || '').trim().toLowerCase();
+    if (!senhaSiteOk(b.acesso)) throw new Erro(403, 'Falta a senha de acesso ao site.');
     limitar('login:' + email);
     const r = await pool.query('select id, senha, papel from auth.users where email = $1', [email]);
     const u = r.rows[0];

@@ -200,7 +200,7 @@ async function rota(req, res, url) {
     limitar('reg:' + (req.headers['x-forwarded-for'] || req.socket.remoteAddress), 20, 60 * 60 * 1000);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) throw new Erro(400, 'Email inválido.');
     if (senha.length < 8 || senha.length > 200) throw new Erro(400, 'A palavra-passe tem de ter pelo menos 8 caracteres.');
-    if (!['atleta', 'treinador', 'empresa'].includes(papel)) throw new Erro(400, 'Tipo de conta inválido.');
+    if (!['atleta', 'treinador', 'empresa', 'organizacao'].includes(papel)) throw new Erro(400, 'Tipo de conta inválido.');
     const h = await hashSenha(senha);
     let id;
     try {
@@ -376,6 +376,6 @@ async function arrancar() {
     }
   }
   await pool.query("delete from auth.sessoes where expira_em < now()");
-  servidor.listen(PORT, () => console.log(`API a ouvir na porta ${PORT}`));
+  servidor.listen(PORT, () => console.log(`API a ouvir na porta ${PORT}; documentos: ${s3 ? 'bucket ' + env.BUCKET : 'SEM bucket'}`));
 }
 arrancar().catch(e => { console.error(e); process.exit(1); });

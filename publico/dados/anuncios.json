@@ -1,0 +1,8 @@
+{
+ "_nota": "Anúncios da faixa rotativa. 'imagem' é opcional (caminho em publico/anuncios/, proporção 4:1). 'link' começa por https:// ou por # para uma secção do site.",
+ "anuncios": [
+  {"anunciante":"Apadrinhe uma equipa","texto":"Dê o nome da sua empresa a cinco nadadoras e cinco nadadores da região.","cor":"#0b45cf","link":"#inscricoes","cta":"Saber mais"},
+  {"anunciante":"Seja o patrocinador principal","texto":"Presença em toda a comunicação, na piscina e na entrega de prémios.","cor":"#e8553d","link":"#anunciar","cta":"Anunciar"},
+  {"anunciante":"O seu anúncio aqui","texto":"Chegue às empresas, aos clubes e às famílias da natação da região.","cor":"#071628","link":"#anunciar","cta":"Anunciar"}
+ ]
+}

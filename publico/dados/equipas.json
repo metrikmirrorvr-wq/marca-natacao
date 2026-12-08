@@ -1,0 +1,8 @@
+{
+ "_nota": "Equipas e atletas confirmados. Enquanto as inscrições não abrem, mostra uma equipa de exemplo e os lugares livres.",
+ "lugares": 8,
+ "equipas": [
+  {"nome":"Equipa de exemplo","empresa":"A sua empresa","setor":"Exemplo","treinador":"Treinador do clube","exemplo":true,
+   "atletas":[["Nadadora 1","F","Clube A"],["Nadadora 2","F","Clube B"],["Nadador 1","M","Clube A"],["Nadador 2","M","Clube C"]]}
+ ]
+}

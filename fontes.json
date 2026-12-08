@@ -1,0 +1,12 @@
+{
+  "_nota": "Canais do YouTube de onde vêm os vídeos do ecrã. Para acrescentar um canal, copie um bloco. Para desligar, \"ativa\": false.",
+  "maxVideos": 40,
+  "maxIdadeDias": 120,
+  "canais": [
+    { "id": "fpn", "nome": "Federação Portuguesa de Natação", "canalId": "UCSYFWsUbgSHP_Q1OO3m87hw", "maxVideos": 10, "ativa": true },
+    { "id": "worldaquatics", "nome": "World Aquatics", "canalId": "UCZko_COpTM4_d2kPrxZfzFg", "maxVideos": 15, "ativa": true },
+    { "id": "usaswimming", "nome": "USA Swimming", "canalId": "UCznRyLyXK9QWHs05PK2MGBQ", "maxVideos": 8, "ativa": true }
+  ],
+  "_notaExcluir": "Vídeos cujo título tenha uma destas palavras não entram (pólo aquático, saltos, moda...). Os Shorts (vídeos verticais) também ficam de fora.",
+  "excluir": ["water polo", "waterpolo", "polo aquático", "diving", "artistic swimming", "fashion", "runway", "catwalk", "high diving", "#"]
+}

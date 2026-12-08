@@ -1,0 +1,8 @@
+{
+  "name": "marca-natacao",
+  "private": true,
+  "type": "module",
+  "description": "Site da Marca Natação: canal de natação com programação do dia de provas, notícias, equipas e videoteca.",
+  "scripts": { "videos": "node videos.mjs" },
+  "engines": { "node": ">=18" }
+}

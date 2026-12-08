@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marca Natação</title>
+<meta name="description" content="Marca Natação: competição corporativa de natação por equipas. Canal com vídeos de natação, programação do dia de provas, notícias, equipas e videoteca.">
+<link rel="icon" href="marca/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="marca/favicon-180.png">
+<meta property="og:title" content="Marca Natação"><meta property="og:description" content="Nadadores federados a competir pelas empresas da região."><meta property="og:image" content="marca/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f2f6f8;--card:#fff;--ink:#071628;--mute:#56656e;--line:#d8e2e7;--blue:#0b45cf;--turq:#08a9a5;--teal:#0a7f93;--coral:#e8553d;--soft:#e9f4fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0a161c;--card:#11232c;--ink:#e9f2f5;--mute:#9bb0ba;--line:#21404c;--blue:#5b8cff;--turq:#22d3cd;--teal:#3cc3d6;--coral:#ff7a62;--soft:#0f2c4d}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid #0cc8c3;outline-offset:2px;border-radius:4px}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#007c87;color:#fff;text-decoration:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:13px}
+.player .yt{position:relative;width:100%;aspect-ratio:16/9;background:#000}.player .yt iframe,.player .yt>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.insc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--c)}
+.ic ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}.soon{align-self:flex-start;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--soft);color:var(--teal);padding:4px 8px;border-radius:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:16px 0 0}.steps li{border-top:2px solid var(--ink);padding-top:10px;font-size:14px}.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:17px}
+dialog{border:0;border-radius:14px;padding:22px;max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+section{padding:16px max(16px,5vw - 40px) 36px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px}.empty{color:var(--mute)}
+header.top nav a{text-decoration:none}.vmore{display:flex;justify-content:center;margin-top:18px}
+footer.site{padding:20px max(16px,5vw - 40px) 36px;color:var(--mute);font-size:14px}footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+/* Estilo do canal: cabeçalho escuro, faixa turquesa, raias e cartões como o DouroAlive */
+header.top{position:sticky;top:0;z-index:5;background:#071628;color:#fff;border-bottom:4px solid #0cc8c3}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:10px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding-inline:max(16px,5vw - 40px)}
+header.top .logo{background:none;padding:0;display:flex;align-items:center;gap:10px;text-decoration:none}header.top .logo img{height:44px;width:auto}
+header.top .logo span{display:grid;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:.95;font-size:19px;letter-spacing:.02em}header.top .logo span b:first-child{color:#fff}header.top .logo span b:last-child{color:#0cc8c3}
+header.top nav{margin-left:0}header.top nav a{color:#c3d1dc;border-radius:999px;padding:8px 12px;font-size:15px}header.top nav a:hover{color:#fff;background:#ffffff14}
+header.top nav a.on{background:#0cc8c3;color:#071628}header.top nav a.hl{background:#ff6a50;color:#fff}header.top nav a.hl.on{box-shadow:inset 0 0 0 2px #fff}
+.wrap{max-width:1180px;margin:0 auto}
+.ticker{background:#0b1f33;color:#e6f2f7;font-size:14px;overflow:hidden}.ticker .wrap{display:flex;align-items:center;gap:14px;padding:8px max(16px,5vw - 40px)}
+.ticker b{flex:none;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;background:#e0263c;color:#fff;padding:4px 8px;border-radius:4px}
+.ticker .run{flex:1;min-width:0;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker .track{display:inline-block;padding-left:100%;animation:tick var(--dur,60s) linear infinite}.ticker .run:hover .track{animation-play-state:paused}
+.ticker a{text-decoration:none;margin-right:42px;color:inherit}.ticker a:hover{text-decoration:underline}.ticker a i{font-style:normal;opacity:.6;margin-left:6px;font-size:12px}
+@keyframes tick{100%{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.ticker .track{animation:none;padding-left:0}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;padding:28px max(16px,5vw - 40px)}
+.player{background:#071628;border-radius:14px 14px 0 0;overflow:hidden;position:relative}.player video,.player>img:not(.marca-agua){display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;z-index:2;display:flex;align-items:center;gap:8px;background:#e0263c;color:#fff;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:5px 10px;border-radius:6px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.badge::before{animation:none}}
+.marca-agua{position:absolute;right:12px;bottom:12px;width:52px;opacity:.8;z-index:2;pointer-events:none}
+.player-col .bar{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;flex-wrap:wrap;max-width:none;margin:0}
+.bar .now{flex:1;min-width:0}.bar .now small{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.bar .now h2{font-size:22px;margin:2px 0 0}
+.btn{border-radius:999px;background:#007c87}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.alt{border-radius:999px}
+.pub{position:relative;margin-top:16px;aspect-ratio:4/1;min-height:120px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pub-faixa{display:flex;height:100%;transition:transform .7s}@media(prefers-reduced-motion:reduce){.pub-faixa{transition:none}}
+.pub-faixa>a{flex:0 0 100%;height:100%;display:flex;align-items:center;gap:24px;padding:18px 28px;text-decoration:none;color:#fff;position:relative}
+.pub-faixa img.cheia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pub-faixa b{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2.6vw,30px);line-height:1.05;display:block}.pub-faixa span{display:block;margin-top:6px;font-size:14px;opacity:.9;max-width:46ch}
+.pub-faixa i{margin-left:auto;flex:none;font-style:normal;background:#fff;color:#071628;border-radius:999px;padding:10px 18px;font-weight:600}
+.pub-tag{position:absolute;top:8px;right:10px;z-index:2;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffffffbf}
+.pub-pontos{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}.pub-pontos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#ffffff73;cursor:pointer}.pub-pontos button[aria-current=true]{background:#fff;width:20px;border-radius:4px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;display:flex;flex-direction:column;gap:10px}
+.guide h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0}.guide h3 span{font:500 12px 'JetBrains Mono',monospace;color:var(--mute)}
+.gtabs{display:flex;gap:6px}
+.slots{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:2px;max-height:420px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.slot{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 10px;border-radius:8px}.slot time{color:var(--mute);font-variant-numeric:tabular-nums}.slot b{display:block;font-weight:600}.slot em{font-style:normal;font-size:13px;color:var(--mute)}
+.slot.F{box-shadow:inset 3px 0 0 var(--coral)}.slot.M{box-shadow:inset 3px 0 0 var(--blue)}.slot.R{box-shadow:inset 3px 0 0 #0cc8c3;background:var(--bg)}
+.pv-h{margin:0 0 6px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pv ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pv button{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;color:var(--ink);font:inherit}
+.pv button.on{border-color:#e0263c;box-shadow:inset 0 0 0 1px #e0263c}.pv img{width:96px;height:54px;object-fit:cover;border-radius:5px;display:block;background:var(--line)}.pv b{font-size:13px;line-height:1.25;display:block}.pv small{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
+.mg{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:3px;margin-right:4px}.mg.r{background:#0cc8c3;color:#071628}
+section[id$="-sec"],section.about{padding:16px max(16px,5vw - 40px) 36px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap}.sec-head h2{font-size:30px;margin:0}.sec-head p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.kicker{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#007c87}
+.chip{font:500 13px Figtree,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.nw{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--c)}
+.nw.lead{grid-column:1/-1;padding:20px 22px}.nw.lead h3{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800}
+.nw .k{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c);display:flex;gap:8px;flex-wrap:wrap}.nw .k span{color:var(--mute)}
+.nw h3{font-family:Figtree,sans-serif;font-size:16px;font-weight:600;line-height:1.3;margin:0}.nw h3 a{text-decoration:none;color:inherit;cursor:pointer}.nw h3 a:hover{text-decoration:underline}
+.nw p{margin:0;font-size:13.5px;color:var(--mute)}.nw footer{margin-top:auto;padding-top:6px;font-size:12.5px;color:var(--mute);border:0}
+.more{display:flex;justify-content:center;margin-top:18px}
+.rubricas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}.rub.com{border-top:3px solid #ff6a50}
+.rub h3{font-size:19px;margin:0}.rub p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.rub-n{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px}.rub-n a{font-size:13.5px;font-weight:600}.rub-n small{display:block;font-size:12px;color:var(--mute)}
+.rub-ver{margin-top:8px;align-self:flex-start;font:600 13px Figtree,sans-serif;color:#007c87;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none}.rub-ver:hover{text-decoration:underline}
+.rub .tag{margin-top:auto;padding-top:10px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border-radius:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card.vreal{padding:0;overflow:hidden;display:flex;flex-direction:column}.vreal>button{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.thumb{aspect-ratio:16/9;display:flex;align-items:end;padding:10px;gap:6px;background-size:cover;background-position:center;background-color:var(--line);position:relative}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#00000073)}.thumb span{position:relative;z-index:1}
+.thumb .dur{margin-left:auto;font:500 11px 'JetBrains Mono',monospace;background:#0009;color:#fff;padding:3px 6px;border-radius:4px}.vreal>button:hover .dur{background:#e0263c}
+.thumb .cat{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#00000059;padding:3px 6px;border-radius:4px}
+.card .meta{padding:12px 14px 14px}.card .meta h3{font-family:Figtree,sans-serif;font-size:15px;font-weight:600;line-height:1.3;margin:0}.card .meta p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.ads{background:#ff8a6f;color:#3a1206}.ads .wrap{padding:32px max(16px,5vw - 40px)}.ads h2{font-size:30px}.ads .lead{margin:6px 0 20px;max-width:60ch}
+.ad-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ad-list div{border-top:2px solid;padding-top:10px}.ad-list b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px}.ad-list span{font-size:14px}
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}.about p{margin:0 0 12px;max-width:62ch}.about-logo img{width:100%;max-width:520px;height:auto}
+.values{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.values span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card)}
+.note{font:500 12px 'JetBrains Mono',monospace;color:var(--mute);text-align:center;padding:18px 16px;border-top:1px solid var(--line);margin:0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.ad-list{grid-template-columns:repeat(2,minmax(0,1fr))}.about .cols{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="top"><div class="hb">
+<a class="logo" href="#" aria-label="Marca Natação, início"><img src="marca/icone.png" alt=""><span><b>MARCA</b><b>NATAÇÃO</b></span></a>
+<nav id="nav"><a href="#" class="on">Em direto</a><a href="#noticias">Notícias</a><a href="#grelha">Programação</a><a href="#rubricas">Rubricas</a><a href="#videoteca">Videoteca</a><a href="#anunciar">Anunciar</a><a href="#projeto">O projeto</a><a href="#inscricoes" class="hl">Inscrições</a></nav>
+</div></header>
+<div class="ticker" id="ticker" hidden><div class="wrap"><b>ÚLTIMA HORA</b><div class="run"><span class="track" id="track"></span></div></div></div>
+<main>
+<div class="wrap hero">
+ <div class="player-col">
+  <div class="player"><span class="badge">NO AR</span><div class="yt"><div id="ytp"></div></div><img class="marca-agua" src="marca/icone.png" alt=""></div>
+  <div class="bar"><div class="now"><small id="now-k">A carregar o canal…</small><h2 id="now-t">Marca Natação</h2></div>
+   <button class="btn" id="snd">Ligar som</button><button class="btn ghost" id="nxt">Seguinte</button><a class="btn ghost" id="ytl" href="https://www.youtube.com" target="_blank" rel="noopener">Ver no YouTube</a></div>
+  <div class="pub" id="pub" aria-label="Publicidade"><span class="pub-tag">Publicidade</span><div class="pub-faixa" id="faixa"></div><div class="pub-pontos" id="pontos"></div></div>
+ </div>
+ <aside class="guide" id="grelha"><h3>Dia de provas <span id="gday">1.º dia · provisório</span></h3>
+  <div class="gtabs"><button class="chip" data-day="1" aria-pressed="true">1.º dia</button><button class="chip" data-day="2" aria-pressed="false">2.º dia</button></div>
+  <ol class="slots" id="slots"></ol>
+  <div class="pv"><p class="pv-h" id="pvh">A seguir no canal</p><ul id="pvl"></ul></div>
+ </aside>
+</div>
+
+<section id="noticias"><div class="wrap"><div class="sec-head"><div><span class="kicker">A natação das empresas</span><h2>Notícias</h2><p>O que se passa na Marca Natação: equipas, inscrições, regulamento e provas.</p></div><div class="chips" id="nchips"></div></div>
+<div class="news" id="news"></div></div></section>
+
+<section id="rubricas"><div class="wrap"><div class="sec-head"><div><span class="kicker">Empresas e atletas</span><h2>Rubricas</h2><p>Cada empresa apadrinha uma equipa de cinco nadadoras e cinco nadadores. Aqui ficam as equipas e os seus atletas.</p></div></div>
+<div class="rubricas" id="rubs"></div></div></section>
+
+<section id="videoteca"><div class="wrap"><div class="sec-head"><div><h2>Videoteca</h2><p>Provas e resumos de natação. Depois da primeira edição, ficam aqui os vídeos das provas da Marca Natação.</p></div><div class="chips" id="vchips"></div></div>
+<div class="grid" id="vgrid"></div></div></section>
+
+<section id="inscricoes"><div class="wrap"><div class="sec-head"><div><span class="kicker">Participa</span><h2>Inscrições</h2><p>As inscrições abrem quando a data e o local estiverem confirmados. Prepare já o que vai precisar.</p></div><a class="btn" href="docs/Marca-Natacao-proposta.pdf" target="_blank" rel="noopener">Ler o regulamento (PDF)</a></div>
+<div class="insc">
+ <div class="ic" style="--c:#e8553d"><h3>Atletas</h3><p class="hint">Nadadores federados, femininos e masculinos.</p><ul><li>Melhor resultado homologado dos últimos 12 meses</li><li>Autorização assinada pelo clube</li><li>Para menores, consentimento do encarregado de educação</li></ul><span class="soon">Abre em breve</span></div>
+ <div class="ic" style="--c:#0b45cf"><h3>Treinadores</h3><p class="hint">Cada equipa pode indicar um treinador.</p><ul><li>Clube e grau de treinador</li><li>Um parágrafo sobre a sua experiência</li></ul><span class="soon">Abre em breve</span></div>
+ <div class="ic" style="--c:#08a9a5"><h3>Empresas</h3><p class="hint">Uma equipa com o nome da sua empresa.</p><ul><li>Inscrição de 1.800 € por equipa</li><li>Um interlocutor para convites e imagem</li><li>Backoffice para escolher treinador e atletas</li></ul><span class="soon">Abre em breve</span></div>
+</div>
+<ol class="steps"><li><b>1. Atletas inscrevem-se</b>A organização valida a autorização do clube e o tempo.</li><li><b>2. Empresas escolhem o treinador</b>Ou avançam sem treinador.</li><li><b>3. Empresas convidam atletas</b>5F + 5M, com média até 800 pontos World Aquatics.</li><li><b>4. Cada atleta decide</b>Aceita no máximo um convite.</li></ol>
+</div></section>
+
+<div id="anunciar" class="ads"><div class="wrap"><h2>Anuncie na Marca Natação</h2><p class="lead">Chegue às empresas, aos clubes e às famílias que acompanham a natação na região. As contrapartidas acordam-se antes do lançamento.</p>
+<div class="ad-list"><div><b>Empresa titular de equipa</b><span>Inscrição de 1.800 €, nome e imagem na equipa, nas toucas e nos resultados.</span></div>
+<div><b>Patrocinador principal</b><span>Presença em toda a comunicação, na área de competição e na entrega de prémios.</span></div>
+<div><b>Banner no site</b><span>Espaço na faixa de publicidade, em todas as visitas ao canal.</span></div>
+<div><b>Município anfitrião</b><span>Identificação como anfitrião e participação no programa para o público.</span></div></div></div></div>
+
+<section id="projeto" class="about"><div class="wrap cols"><div><span class="kicker">A natação das empresas</span><h2 style="font-size:30px;margin-bottom:12px">O projeto</h2>
+<p>A Marca Natação é uma competição de natação por equipas em que nadadores federados competem em nome de empresas parceiras, durante um fim de semana com 26 provas.</p>
+<p>Queremos promover a natação, envolver as empresas com uma equipa com identidade própria e valorizar o trabalho dos clubes que formam os atletas.</p>
+<div class="values"><span>Igualdade</span><span>Clubes</span><span>Empresas</span><span>Comunidade</span><span>Fair play</span></div>
+<div class="btns" style="margin-top:16px"><a class="btn" href="docs/Marca-Natacao-proposta.pdf" target="_blank" rel="noopener">Proposta e regulamento</a><a class="btn ghost" href="#inscricoes">Inscrições</a></div></div>
+<div class="about-logo"><img src="marca/logo.png" alt="Marca Natação" style="border-radius:14px"></div></div></section>
+</main>
+<p class="note" id="note">Marca Natação · Protótipo · vídeos de natação de canais públicos do YouTube; grelha de programação provisória</p>
+<footer class="site"><div class="wrap"><span><b>Marca Natação</b> · competição corporativa de natação por equipas · marcanatacao.pt</span><span><a href="docs/Marca-Natacao-proposta.pdf" target="_blank" rel="noopener">Regulamento (PDF)</a></span></div></footer>
+<dialog id="dlg"><div id="dlgb"></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{try{return new Date(d).toLocaleDateString('pt-PT',{day:'numeric',month:'long'})}catch(e){return ''}};
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const SEG=300; // segundos de cada vídeo no ar antes de passar ao seguinte
+const PROG=[
+ [['09:00','Aquecimento','Piscina aberta às equipas',''],['10:00','Apresentação das equipas','Entrada das equipas e dos treinadores',''],
+  ['10:30','50 m livres femininos','Final direta','F'],['10:40','50 m livres masculinos','Final direta','M'],['10:50','100 m costas femininos','Final direta','F'],['11:00','100 m costas masculinos','Final direta','M'],
+  ['11:10','100 m bruços femininos','Final direta','F'],['11:20','100 m bruços masculinos','Final direta','M'],['11:30','Intervalo e entrevistas','Conversas com atletas e empresas',''],
+  ['11:50','200 m livres femininos','Final direta','F'],['12:05','200 m livres masculinos','Final direta','M'],['12:20','50 m mariposa femininos','Final direta','F'],['12:30','50 m mariposa masculinos','Final direta','M'],
+  ['12:40','4×50 m livres femininos','Estafeta','R'],['12:50','4×50 m livres masculinos','Estafeta','R'],['13:00','4×100 m livres mista','Estafeta de fecho do dia','R'],['13:20','Classificação do 1.º dia','Pódios e pontos por equipa','']],
+ [['09:00','Aquecimento','Piscina aberta às equipas',''],['10:00','Abertura do 2.º dia','Resumo do 1.º dia e classificação',''],
+  ['10:30','100 m livres femininos','Final direta','F'],['10:40','100 m livres masculinos','Final direta','M'],['10:50','50 m costas femininos','Final direta','F'],['11:00','50 m costas masculinos','Final direta','M'],
+  ['11:10','50 m bruços femininos','Final direta','F'],['11:20','50 m bruços masculinos','Final direta','M'],['11:30','Intervalo e atividades com o público','Clínica de natação e sorteios das empresas',''],
+  ['11:50','100 m mariposa femininos','Final direta','F'],['12:00','100 m mariposa masculinos','Final direta','M'],['12:10','200 m estilos femininos','Final direta','F'],['12:25','200 m estilos masculinos','Final direta','M'],
+  ['12:40','4×50 m estilos femininos','Estafeta','R'],['12:50','4×50 m estilos masculinos','Estafeta','R'],['13:00','4×100 m estilos mista','Estafeta final','R'],['13:30','Cerimónia de prémios','Troféus às três primeiras equipas','']]];
+let V=[],N=[],cur=0,muted=true,yt=null,segT=null,nfil='',vfil='',adI=0;
+
+/* grelha */
+function grelha(d){$('#gday').textContent=d+'.º dia · provisório';document.querySelectorAll('.gtabs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day==d));
+ $('#slots').innerHTML=PROG[d-1].map(([t,ti,su,k])=>`<li class="slot ${k}"><time>${t}</time><div><b>${h(ti)}</b><em>${h(su)}</em></div></li>`).join('')}
+document.querySelectorAll('.gtabs .chip').forEach(b=>b.onclick=()=>grelha(+b.dataset.day));grelha(1);
+
+/* canal */
+const okId=id=>/^[\w-]{11}$/.test(id||'');
+function nowBar(){const v=V[cur];if(!v)return;const nx=V[(cur+1)%V.length];
+ $('#now-k').textContent=`No ar · ${v.canal} · vídeo ${cur+1} de ${V.length}`;$('#now-t').textContent=v.titulo;$('#ytl').href='https://www.youtube.com/watch?v='+v.id;
+ $('#pvh').textContent=`${V.length} vídeos · até ${new Date(Date.now()+SEG*1000*(V.length-cur)).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}`;
+ $('#pvl').innerHTML=[0,1,2,3].map(i=>V[(cur+i)%V.length]).map((x,i)=>`<li><button data-v="${h(x.id)}" class="${i===0?'on':''}"><img src="https://i.ytimg.com/vi/${h(x.id)}/mqdefault.jpg" alt="" loading="lazy"><span><b>${h(x.titulo)}</b><small><span class="mg r">${i===0?'No ar':'A seguir'}</span>${h(x.canal)}</small></span></button></li>`).join('');
+ document.querySelectorAll('#vgrid button[data-v]').forEach(b=>b.closest('.card').style.outline=b.dataset.v===v.id?'2px solid #e0263c':'')}
+function tocar(i){if(!V.length)return;cur=(i+V.length)%V.length;nowBar();clearTimeout(segT);if(yt&&yt.loadVideoById){yt.loadVideoById(V[cur].id);if(muted)yt.mute();else yt.unMute()}}
+function onState(e){if(e.data===0)tocar(cur+1);
+ if(e.data===1){clearTimeout(segT);const d=yt.getDuration?yt.getDuration():0,t=yt.getCurrentTime?yt.getCurrentTime():0;
+  if(d>SEG*3&&t<5){yt.seekTo(Math.floor(d*(0.1+Math.random()*0.6)),true)} // sessões longas: entra a meio
+  segT=setTimeout(()=>tocar(cur+1),SEG*1000)}}
+function onErr(){tocar(cur+1)}
+window.onYouTubeIframeAPIReady=()=>{if(!V.length)return;yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:V[cur].id,playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{e.target.mute();e.target.playVideo()},onStateChange:onState,onError:onErr}})};
+$('#snd').onclick=()=>{muted=!muted;if(yt){muted?yt.mute():(yt.unMute(),yt.setVolume(80))}$('#snd').textContent=muted?'Ligar som':'Tirar som'};
+$('#nxt').onclick=()=>tocar(cur+1);
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){const i=V.findIndex(v=>v.id===b.dataset.v);if(i>=0){tocar(i);window.scrollTo({top:0,behavior:'smooth'})}}});
+
+/* publicidade */
+function pub(A){const all=A.length?A:[{anunciante:'O seu anúncio aqui',texto:'Chegue às empresas, aos clubes e às famílias da natação da região.',cor:'#071628',link:'#anunciar',cta:'Anunciar'}];
+ $('#faixa').innerHTML=all.map(a=>{const link=/^(https:\/\/|#)[^\s"'<>]*$/.test(a.link||'')?a.link:'';const bg=/^#[0-9a-f]{6}$/i.test(a.cor||'')?a.cor:'#0b45cf';const img=/^anuncios\/[\w.-]+$/.test(a.imagem||'')?a.imagem:'';
+  const inner=img?`<img class="cheia" src="${h(img)}" alt="${h(a.anunciante)}">`:`<div><b>${h(a.anunciante)}</b><span>${h(a.texto)}</span></div><i>${h(a.cta||'Saber mais')}</i>`;
+  return `<a ${link?`href="${h(link)}"${link[0]==='#'?'':' target="_blank" rel="noopener sponsored"'}`:''} style="background:linear-gradient(110deg,${bg},color-mix(in srgb,${bg} 60%,#08b3c4))">${inner}</a>`}).join('');
+ $('#pontos').innerHTML=all.map((_,i)=>`<button aria-label="Anúncio ${i+1}" aria-current="${i===0}"></button>`).join('');
+ const go=i=>{adI=(i+all.length)%all.length;$('#faixa').style.transform=`translateX(-${adI*100}%)`;[...$('#pontos').children].forEach((b,j)=>b.setAttribute('aria-current',j===adI))};
+ [...$('#pontos').children].forEach((b,i)=>b.onclick=()=>go(i));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go(adI+1),7000)}
+
+/* notícias */
+const NC={Equipas:'#e8553d',Regulamento:'#0b45cf','Inscrições':'#08a9a5','Notícia':'#007c87'};
+function noticias(){const L=N.filter(n=>!nfil||n.categoria===nfil);const cats=[...new Set(N.map(n=>n.categoria).filter(Boolean))];
+ $('#nchips').innerHTML=[['','Tudo'],...cats.map(c=>[c,c])].map(([k,n])=>`<button class="chip" data-nf="${h(k)}" aria-pressed="${nfil===k}">${h(n)}</button>`).join('');
+ $('#news').innerHTML=L.map((n,i)=>`<article class="nw${i===0?' lead':''}" style="--c:${NC[n.categoria]||'#007c87'}"><div class="k">${h(n.categoria||'Notícia')}<span>${h(fmtD(n.data))}</span></div><h3><a href="#noticias" data-n="${h(n.id)}">${h(n.titulo)}</a></h3><p>${h(n.resumo)}</p><footer><b>Marca Natação</b></footer></article>`).join('')||'<p class="empty">Sem notícias.</p>';
+ if(N.length){$('#ticker').hidden=false;$('#track').style.setProperty('--dur',Math.max(30,N.length*12)+'s');$('#track').innerHTML=N.map(n=>`<a href="#noticias" data-n="${h(n.id)}">${h(n.titulo)}<i>${h(n.categoria||'')}</i></a>`).join('')}}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-nf]');if(c){nfil=c.dataset.nf;noticias()}
+ const a=e.target.closest('a[data-n]');if(a){e.preventDefault();const n=N.find(x=>x.id===a.dataset.n);if(!n)return;
+  $('#dlgb').innerHTML=`<span class="kicker">${h(n.categoria||'Notícia')} · ${h(fmtD(n.data))}</span><h2 style="margin:8px 0 12px">${h(n.titulo)}</h2>${String(n.corpo||n.resumo||'').split(/\n+/).map(p=>`<p>${h(p)}</p>`).join('')}<div class="btns"><button class="btn ghost" id="dok">Fechar</button></div>`;
+  $('#dlg').showModal();$('#dok').onclick=()=>$('#dlg').close()}});
+
+/* rubricas */
+function rubricas(E){const eq=E?.equipas||[];const livres=Math.max(0,(E?.lugares||8)-eq.filter(x=>!x.exemplo).length);
+ $('#rubs').innerHTML=eq.map(e=>`<article class="rub com"><h3>${h(e.nome)}</h3><p>${e.exemplo?'Exemplo de como aparece cada equipa.':'Equipa apadrinhada por '+h(e.empresa)+'.'}${e.treinador?' Treinador: '+h(e.treinador)+'.':''}</p>
+  <ul class="rub-n">${(e.atletas||[]).map(([n,g,c])=>`<li><a>${h(n)}</a><small>${g==='F'?'Feminino':'Masculino'} · ${h(c)}</small></li>`).join('')}</ul><span class="tag">${h(e.setor||'Equipa')} · ${(e.atletas||[]).length}/10 atletas</span></article>`).join('')+
+ `<article class="rub"><h3>${livres} lugares para equipas</h3><p>A primeira edição tem lugar para até oito empresas. Apadrinhe uma equipa com o nome da sua empresa.</p><a class="rub-ver" href="#inscricoes">Como inscrever a empresa</a><span class="tag">Inscrições em breve</span></article>`}
+
+/* videoteca */
+function videoteca(){const cans=[...new Set(V.map(v=>v.canal))];
+ $('#vchips').innerHTML=[['','Tudo'],...cans.map(c=>[c,c])].map(([k,n])=>`<button class="chip" data-vf="${h(k)}" aria-pressed="${vfil===k}">${h(n)}</button>`).join('');
+ $('#vgrid').innerHTML=V.filter(v=>!vfil||v.canal===vfil).slice(0,12).map(v=>`<article class="card vreal"><button data-v="${h(v.id)}" aria-label="Pôr no ar: ${h(v.titulo)}"><div class="thumb" style="background-image:url('https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg')"><span class="cat">${h(v.canal)}</span><span class="dur">▶</span></div></button><div class="meta"><h3>${h(v.titulo)}</h3><p>${h(v.canal)} · ${h(fmtD(v.data))}</p></div></article>`).join('')||'<p class="empty">Sem vídeos.</p>';nowBar()}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-vf]');if(c){vfil=c.dataset.vf;videoteca()}});
+
+/* menu ativo */
+const secs=['noticias','grelha','rubricas','videoteca','anunciar','projeto','inscricoes'];
+addEventListener('scroll',()=>{let on='';for(const id of secs){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)on=id}
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',(a.getAttribute('href')==='#'+on)||(!on&&a.getAttribute('href')==='#')))},{passive:true});
+
+/* dados */
+(async()=>{
+ const [vj,nj,ej,aj]=await Promise.all([get('dados/videos.json'),get('dados/noticias.json'),get('dados/equipas.json'),get('dados/anuncios.json')]);
+ V=(vj?.videos||[]).filter(v=>okId(v.id));N=(nj?.noticias||[]).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+ noticias();rubricas(ej);pub(aj?.anuncios||[]);videoteca();
+ if(V.length){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+ else{$('#now-k').textContent='Sem vídeos de momento';}
+})();
+}
+</script>
+</body>
+</html>

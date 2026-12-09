@@ -296,7 +296,7 @@ function info() {
   <div class="card"><h3>Inscrição</h3><p>1.800 € por equipa: 1.000 € para a organização e 800 € para os nadadores, a 80 € por atleta.</p></div>
   <div class="card"><h3>Plantel</h3><p>5 nadadoras e 5 nadadores federados, treinador opcional. Média dos 10 até 800 pontos World Aquatics (melhor resultado dos últimos 12 meses).</p></div>
   <div class="card"><h3>Formato</h3><p>Evento de 2 dias com 26 provas. Pontuação 10-8-6-5-4-3-2-1, estafetas a dobrar. Prémios por equipas: 1.000 €, 500 € e 200 €.</p></div></div>
-  <p><a class="btn sm alt" href="../docs/Marca-Natacao-proposta.pdf" target="_blank" rel="noopener">Ler o regulamento (PDF)</a></p>`;
+  <p><a class="btn sm alt" href="../docs/Marca-Natacao-proposta.pdf?v=2" target="_blank" rel="noopener">Ler o regulamento (PDF)</a></p>`;
 }
 
 // ---------- organização
